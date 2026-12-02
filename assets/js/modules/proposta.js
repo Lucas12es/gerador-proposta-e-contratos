@@ -54,7 +54,7 @@
       var ocfg = {}; for (var kk in st) ocfg[kk] = st[kk]; ocfg.modo = 'liq'; ocfg.v1 = String(liqAlvo);
       var rowsO = [[T.optPix, P.total(ocfg, P.ctx(ocfg, 'asaas', 'pix', 1)), 0]];
       for (var n = 1; n <= 6; n++) rowsO.push([fill(T.optCard, { n: n }), P.total(ocfg, P.ctx(ocfg, 'asaas', 'cartao', n)), n]);
-      var t6 = rowsO[6][1]; for (var q = 3; q <= 6; q++) rowsO[q][1] = t6; // 2x a 6x: valor cheio do 6x
+      var t6 = rowsO[6][1]; for (var q = 2; q <= 6; q++) rowsO[q][1] = t6; // 2x a 6x: valor cheio do 6x
       optTable = '<table class="t"><tr><th>' + T.thPay + '</th><th class="r">' + T.thVal + '</th><th class="r">' + T.thInst + '</th></tr>' + rowsO.map(function (r) {
         return '<tr><td style="width:auto;font-weight:500"><span class="cb"></span> ' + esc(r[0]) + '</td><td class="r" style="white-space:nowrap"><b>' + esc(money(r[1])) + '</b></td><td class="r" style="white-space:nowrap">' + (r[2] > 1 ? r[2] + 'x ' + esc(money(r[1] / r[2])) : '—') + '</td></tr>';
       }).join('') + '</table><p class="note" style="margin-top:2mm">' + T.optNote + '</p>';
