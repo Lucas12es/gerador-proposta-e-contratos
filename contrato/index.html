@@ -64,6 +64,7 @@
         <label class="field"><span>Valor da implantação (pagamento único)</span><input data-k="valor" inputmode="decimal" placeholder="Ex.: 1.500,00"><small id="valor-ext"></small></label>
         <label class="check"><input type="checkbox" data-k="cMensal"> Incluir mensalidade (hospedagem e manutenção)</label>
         <label class="field"><span>Valor da mensalidade</span><input data-k="mensal" inputmode="decimal" placeholder="Ex.: 99,00"></label>
+        <label class="field"><span>Valor anual do domínio (opcional)</span><input data-k="dominioValor" placeholder="Vazio: R$ 40 (BRL) ou cotado à parte" inputmode="decimal"></label>
         <label class="field"><span>Mensalidade: o que está incluso (um item por linha)</span><textarea data-k="mensalItens" rows="6"></textarea></label>
         <label class="field"><span>Forma de pagamento</span><select data-k="pagTipo"><option value="pix">Pix à vista</option><option value="avista">À vista (Pix, boleto ou transferência)</option><option value="cartao">Cartão de crédito parcelado</option><option value="entrada">Entrada + parcelas</option><option value="entrega">Entrada + saldo na entrega</option><option value="outro">Outra (descrever)</option></select></label>
         <div class="row"><label class="field" id="f-parc"><span>Nº de parcelas</span><input data-k="pagParcelas" inputmode="numeric"></label><label class="field" id="f-ent"><span>Entrada (%)</span><input data-k="pagEntradaPct" inputmode="decimal"></label></div>
@@ -77,7 +78,7 @@
         <label class="field"><span>Multa de rescisão (% do valor não executado)</span><input data-k="multaRescisao" inputmode="decimal"></label>
         <label class="field"><span>Propriedade intelectual</span><select data-k="cessao"><option value="pago">Cessão ao cliente após o pagamento integral</option><option value="licenca">Licença de uso (a LDT mantém a titularidade)</option></select></label>
         <label class="check"><input type="checkbox" data-k="portfolio"> A LDT pode exibir o projeto no portfólio</label>
-        <label class="check"><input type="checkbox" data-k="cHosp"> Incluir cláusula de hospedagem e domínio</label>
+        <label class="check"><input type="checkbox" data-k="cHosp"> Incluir cláusula de hospedagem</label>
         <label class="field"><span>Hospedagem</span><select data-k="hosp"><option value="cliente">Contratada pelo cliente</option><option value="incluso12">Inclusa por 12 meses</option><option value="nao">Não inclusa</option></select></label>
         <label class="check"><input type="checkbox" data-k="cSuporte"> Incluir cláusula de suporte pós-entrega</label>
         <label class="field"><span>Dias de suporte</span><input data-k="suporteDias" inputmode="numeric"></label>

@@ -16,7 +16,7 @@ const SCHEMAS = {
       v1: 'valor da implantação (pagamento único), SOMENTE se o usuário informou (ex: 1500,00)', ent: 'entrada em % (número)', pn: 'número de parcelas (número)',
       crono: 'cronograma, uma linha por etapa "Etapa | Descrição"', pag: 'condições de pagamento, uma por linha',
       termos: 'termos e condições, um por linha', obsv: 'observações finais',
-      mensal: 'valor da mensalidade de hospedagem e manutenção, SOMENTE se informado (ex: 99,00)', mensalItens: 'itens da mensalidade, um por linha'
+      mensal: 'valor da mensalidade de hospedagem e manutenção, SOMENTE se informado (ex: 99,00)', mensalItens: 'itens da mensalidade, um por linha', dominioValor: 'valor anual do domínio na moeda do documento, SOMENTE se informado (ex: 40,00); o domínio é sempre do cliente e nunca incluso'
     }
   },
   contrato: {

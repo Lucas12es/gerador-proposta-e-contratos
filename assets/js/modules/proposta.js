@@ -67,8 +67,10 @@
       (opcoesOn ? '<h3 style="margin-top:0">' + (mensalNow > 0 ? T.totalOne : T.total) + '</h3>' + optTable : '<div class="total"><span>' + (mensalNow > 0 ? T.totalOne : T.total) + '</span><b>' + totalHtml + '</b></div>' + parc) +
       (mensalNow > 0 ? '<div class="total" style="margin-top:4mm"><span>' + T.totalMonth + '</span><b>' + esc(money(mensalNow)) + '<small style="font-size:.55em;font-weight:500"> ' + T.perMonth + '</small></b></div><p class="note" style="margin-top:2mm">' + T.monthNote + '</p>' + (mItens.length ? '<h3 style="margin-top:4mm">' + T.sMonth + '</h3><ul class="b" style="columns:2;column-gap:8mm;font-size:.92em">' + mItens.map(function (x) { return '<li style="break-inside:avoid">' + esc(x) + '</li>'; }).join('') + '</ul>' : '') : '') +
       ((st.obsv || '').trim() ? '<p class="note" style="margin-top:3mm">' + esc(st.obsv) + '</p>' : '') +
-      (opcoesOn ? '' : '<div class="sp"></div>' + cronoBlock) + '</div>' + footer(T, 3) + '</section>';
+      '</div>' + footer(T, 3) + '</section>';
 
+    var domV = D.domVal(st.moeda, st.dominioValor), domBR = st.moeda === 'BRL';
+    var domBlock = '<h3>' + T.domH + '</h3><p>' + (domBR ? T.domBR : T.domIN) + ' ' + (domV > 0 ? fill(T.domCost, { v: esc(money(domV)) }) : T.domQuote) + '</p><p class="note" style="margin-top:2mm">' + T.domNot + '</p>';
     var hasPay = F.lines(st.pag).length > 0 || F.lines(st.termos).length > 0;
     var pagLi = F.lines(st.pag).map(function (l) { var i = l.indexOf(':'); return i > 0 && i < 28 ? '<li><b>' + esc(l.slice(0, i + 1)) + '</b>' + esc(l.slice(i + 1)) + '</li>' : '<li>' + esc(l) + '</li>'; }).join('');
     var payBlock = hasPay ? '<div class="eb">' + T.e5 + '</div><h2>' + T.h5 + '</h2><ul class="b">' + pagLi + '<li><b>' + T.validity + ':</b> ' + esc(st.valid) + ' ' + T.calDays + '</li></ul>' +
@@ -78,15 +80,13 @@
       '<div class="sig" style="margin-top:8mm"><div>' + esc(emp.responsavel) + '<br><small>' + esc(emp.nome) + '</small></div><div>' + (esc(st.cliente) || '&nbsp;') + '<br><small>' + (esc(st.cliEmp) || T.clientWord) + '</small></div></div>' +
       '<p class="note" style="margin-top:6mm">' + T.place + ': ______________________, ____ / ____ / ________</p>' +
       '<div class="thanks"><b>' + T.thanks + '</b><span>' + fill(T.questions, { c: [emp.email, emp.tel, emp.site].filter(Boolean).map(esc).join(' · ') }) + '</span></div></div>';
-    if (opcoesOn) {
-      if (hasPay) {
-        h += '<section class="sheet">' + header(T) + '<div class="pad">' + cronoBlock + '<div class="sp"></div>' + payBlock + '</div>' + footer(T, 4) + '</section>';
-        h += '<section class="sheet">' + header(T) + '<div class="pad">' + nextBlock + '</div>' + footer(T, 5) + '</section>';
-      } else {
-        h += '<section class="sheet">' + header(T) + '<div class="pad">' + cronoBlock + '<div class="sp"></div>' + nextBlock + '</div>' + footer(T, 4) + '</section>';
-      }
+    var pg = function (body, n) { return '<section class="sheet">' + header(T) + '<div class="pad">' + body + '</div>' + footer(T, n) + '</section>'; };
+    var sp = '<div class="sp"></div>';
+    if (hasPay) {
+      h += pg(cronoBlock + sp + payBlock, 4);
+      h += pg(domBlock + sp + nextBlock, 5);
     } else {
-      h += '<section class="sheet">' + header(T) + '<div class="pad">' + payBlock + (hasPay ? '<div class="sp"></div>' : '') + nextBlock + '</div>' + footer(T, 4) + '</section>';
+      h += pg(cronoBlock + sp + domBlock + sp + nextBlock, 4);
     }
 
     root.innerHTML = h;
@@ -120,7 +120,7 @@
     var id = (w.location.search.match(/[?&]id=([^&]+)/) || [])[1];
     if (id) doc = S.docs.get(decodeURIComponent(id));
     var idi = fin.idioma || 'pt', src = doc ? doc.dados : S.draft.get('proposta');
-    st = { idioma: idi, moeda: fin.moeda || 'BRL', cliente: '', cliEmp: '', num: '', data: '', valid: '15', publico: '', v1: '', mensal: '', opcoes: '', liqAlvo: '', modo: 'preco', ent: '', pn: '', obsv: '', pag: '', termos: '',
+    st = { idioma: idi, moeda: fin.moeda || 'BRL', cliente: '', cliEmp: '', num: '', data: '', valid: '15', publico: '', v1: '', mensal: '', dominioValor: '', opcoes: '', liqAlvo: '', modo: 'preco', ent: '', pn: '', obsv: '', pag: '', termos: '',
       imp: fin.imp, regime: fin.regime, techfx: fin.techfx, oc: fin.oc, arr: fin.arr,
       gateway: fin.gateway, meio: fin.meio, parc: fin.parc, antic: fin.antic, fpix: fin.fpix, fbol: fin.fbol, fcar: fin.fcar, c1: fin.c1, c2: fin.c2, c3: fin.c3, fant: fin.fant };
     TEXT_KEYS.forEach(function (x) { st[x] = D.DEF[idi][x]; });

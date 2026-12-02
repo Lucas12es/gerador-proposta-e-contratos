@@ -7,7 +7,7 @@
     idioma: 'pt', moeda: 'BRL', cliTipo: 'pj', cliNome: '', cliDoc: '', cliEnd: '', cliEmail: '', cliTel: '', cliRep: '', cliRepDoc: '',
     titulo: '', num: '', data: '', propostaNum: '', escopo: '',
     prazoDias: '20', diasConteudo: '5',
-    valor: '', mensal: '', cMensal: '1', mensalItens: '', pagTipo: 'avista', pagParcelas: '1', pagEntradaPct: '', pagTexto: '', multaMora: '2', juros: '1', incluiTaxas: '',
+    valor: '', mensal: '', dominioValor: '', cMensal: '1', mensalItens: '', pagTipo: 'avista', pagParcelas: '1', pagEntradaPct: '', pagTexto: '', multaMora: '2', juros: '1', incluiTaxas: '',
     revisoes: '2', avisoPrevio: '7', multaRescisao: '20', cessao: 'pago', portfolio: '',
     cHosp: '', hosp: 'cliente', cSuporte: '1', suporteDias: '30', cConf: '1', cLgpd: '1', cLimit: '1', cExtras: '', extras: '',
     foro: '', cidade: '', assin: 'eletronica', test: ''
@@ -75,6 +75,8 @@
       var mi = F.lines(st.mensalItens); if (mi.length) ul(mi.map(esc));
       p(T.mens2); p(fill(T.mens3, { d: np(st.avisoPrevio || '7', T.dd) })); p(T.mens4);
     } else if (st.cHosp === '1') { cl(T.t_host); p(st.hosp === 'incluso12' ? T.host_i : st.hosp === 'nao' ? T.host_n : T.host_c); }
+    cl(T.t_dom); p(moeda === 'BRL' ? T.dom_br : T.dom_in);
+    var dv = D.domVal(moeda, st.dominioValor); p(dv > 0 ? fill(T.dom_cost, { v: money(dv) }) : T.dom_q); p(T.dom_not);
     cl(T.t_ip); p(st.cessao === 'licenca' ? T.ip_l : T.ip_c); p(st.portfolio === '1' ? T.port_y : T.port_n);
     if (st.cSuporte === '1') { cl(T.t_sup); p(fill(T.sup, { d: np(st.suporteDias || '30', T.dd) })); }
     if (st.cConf === '1') { cl(T.t_conf); p(T.conf); }
